@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>جستجوی پزشکان</title>
+
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/search.css">
+</head>
+
+<body>
+  <%- include('../partials/header', { user }) %>
+  <%- include('../partials/flash-messages', { flashMessages }) %>
+  <%- include('../pages/ai-chat') %>
+
+  <section class="hero">
+    <h1>جستجوی پزشکان</h1>
+    <p>پزشک مورد نظر خود را بر اساس شهر و تخصص پیدا کنید</p>
+  </section>
+
+  <section class="search-box">
+    <form class="search-form" id="searchForm">
+      <input type="text" name="name" placeholder="نام پزشک" value="<%= query?.name || '' %>">
+      <select name="specialtyId">
+        <option value="">همه تخصص‌ها</option>
+        <% specialties.forEach(s => { %>
+          <option value="<%= query?.specialtyId == s.id ? 'selected' : '' %>>
+            <%= s.name %>
+          </option>
+        <% }) %>
+      </select>
+
+      <select name="province" id="provinceSelect">
+        <option value="">استان</option>
+        <% provinces.forEach(p => { %>
+          <option value="<%= p.id %>" <%= query?.province === p.id.toString() ? 'selected' : '' %>>
+            <%= p.name %>
+          </option>
+        <% }) %>
+      </select>
+
+      <select name="cityId" id="citySelect">
+        <option value="">شهر</option>
+      </select>
+
+      <button type="submit">جستجو</button>
+    </form>
+  </section>
+  <section class="cards" id="results"></section>
+
+
+<script>
+  const provinceSelect = document.getElementById('provinceSelect');
+  const citySelect = document.getElementById('citySelect');
+
+  async function loadCities(provinceId, selectedCityId = '') {
+    citySelect.innerHTML = '<option value="">در حال بارگذاری...</option>';
+    if (!provinceId) {
+      citySelect.innerHTML = '<option value="">شهر</option>';
+      return;
+    }
+
+    try {
+      const res = await fetch(`/api/cities?province=${encodeURIComponent(provinceId)}`);
+      if (!res.ok) throw new Error('خطا در دریافت شهرها');
+
+      const cities = await res.json(); 
+
+      citySelect.innerHTML = '<option value="">شهر</option>';
+
+      cities.forEach(city => {
+        const opt = document.createElement('option');
+        opt.value = city.id;         
+        opt.textContent = city.name; 
+        if (city.id.toString() === selectedCityId) {
+          opt.selected = true;
+        }
+        citySelect.appendChild(opt);
+      });
+    } catch (err) {
+      console.error('خطا:', err);
+      citySelect.innerHTML = '<option value="">خطا در بارگذاری شهرها</option>';
+    }
+  }
+
+  provinceSelect.addEventListener('change', e => {
+    loadCities(e.target.value);
+  });
+
+  <% if (query?.province) { %>
+    loadCities("<%= query.province %>", "<%= query.city || '' %>");
+  <% } %>
+</script>
+<script>
+const form = document.getElementById('searchForm');
+const resultsBox = document.getElementById('results');
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+
+  const params = new URLSearchParams(new FormData(form));
+  resultsBox.innerHTML = 'در حال جستجو...';
+
+  const res = await fetch(`/api/searchresult?${params}`);
+  const doctors = await res.json();
+
+  if (!doctors.length) {
+    resultsBox.innerHTML = '<p>پزشکی یافت نشد</p>';
+    return;
+  }
+
+  resultsBox.innerHTML = doctors.map(d => `
+    <div class="card">
+      <h3>${d.first_name} ${d.last_name}</h3>
+      <p>${d.address}</p>
+      <p>${d.office_phone}</p>
+      <a href="/doctors/${d.doctor_id}">مشاهده</a>
+    </div>
+  `).join('');
+});
+</script>
+<script defer src="/js/header.js"></script>
+</body>
+</html>

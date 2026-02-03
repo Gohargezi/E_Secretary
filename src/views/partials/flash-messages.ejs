@@ -1,0 +1,35 @@
+<% if (flashMessages) { %>
+  <div id="flash-message" class="flash <%= flashMessages.type %>">
+    <%= flashMessages.message %>
+  </div>
+
+  <style>
+    .flash {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-size: 14px;
+      color: #fff;
+      z-index: 1000;
+      opacity: 1;
+      transition: opacity 0.5s ease;
+    }
+
+    .flash.success { background-color: #28a745; }
+    .flash.error   { background-color: #dc3545; }
+    .flash.warning { background-color: #ffc107; color: #000; }
+    .flash.info    { background-color: #17a2b8; }
+  </style>
+
+  <script>
+    const flash = document.getElementById('flash-message');
+    if (flash) {
+      setTimeout(() => {
+        flash.style.opacity = '0';
+        setTimeout(() => flash.remove(), 500);
+      }, 3000);
+    }
+  </script>
+<% } %>

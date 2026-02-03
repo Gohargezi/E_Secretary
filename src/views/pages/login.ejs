@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ورود به سامانه - نوبت‌دهی الکترونیک</title>
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+  <%- include('../partials/header', { user }) %>
+  <%- include('../partials/flash-messages' , {flashMessages}) %>
+
+  <div class="hero-background">
+    ورود به سامانه نوبت‌دهی الکترونیک
+  </div>
+
+  <section class="login-container">
+    <div class="login-card">
+      <h2>ورود به حساب کاربری</h2>
+      <p>برای رزرو نوبت، لطفاً وارد حساب خود شوید</p>
+
+      <form action="/login" method="POST">
+        <div class="form-group">
+          <label for="phone">شماره تلفن </label>
+          <input type="text" id="phone" name="phone" required autofocus>
+        </div>
+
+        <div class="form-group">
+          <label for="password">رمز عبور</label>
+          <input type="password" id="password" name="password" required>
+        </div>
+
+        <div class="remember-me">
+          <label>
+            <input type="checkbox" name="remember">
+            مرا به خاطر بسپار
+          </label>
+          <a href="/forgot-password" class="forgot-link">فراموشی رمز عبور؟</a>
+        </div>
+
+        <button type="submit">ورود</button>
+      </form>
+
+      <div class="signup-link">
+        حساب کاربری ندارید؟ <a href="/register">ثبت‌نام کنید</a>
+      </div>
+    </div>
+  </section>
+
+  <script defer src="/js/header.js"></script>
+</body>
+</html>

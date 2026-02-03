@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>درباره ما - نوبت‌دهی الکترونیک</title>
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/about.css">
+</head>
+<body>
+  <%- include('../partials/header', { user }) %>
+  <%- include('../partials/flash-messages' , {flashMessages}) %>
+  <%- include('../pages/ai-chat') %>
+
+  <div class="about-container">
+    <section class="about-hero">
+      <h1>درباره سامانه نوبت‌دهی الکترونیک</h1>
+      <p>سامانه نوبت‌دهی الکترونیک با هدف تسهیل دسترسی به خدمات درمانی و پزشکی، در سال ۱۴۰۴ تأسیس شد. ما باور داریم که سلامت حق هر فرد است و دسترسی آسان به خدمات پزشکی باکیفیت باید برای همه فراهم باشد.</p>
+      <p>با استفاده از فناوری‌های نوین، بستری امن، سریع و کاربرپسند برای رزرو نوبت پزشکان متخصص در سراسر کشور فراهم کرده‌ایم.</p>
+    </section>
+
+    <section class="mission-vision">
+      <div class="mission-card">
+        <h2><span class="icon">🎯</span> مأموریت ما</h2>
+        <p>ارائه سامانه‌ای هوشمند، امن و کاربردی برای نوبت‌دهی پزشکی که دسترسی عادلانه به خدمات درمانی را برای تمام هموطنان در هر نقطه از کشور فراهم می‌کند. ما متعهد به بهبود تجربه بیمار و کاهش زمان انتظار برای دریافت خدمات پزشکی هستیم.</p>
+      </div>
+      
+      <div class="vision-card">
+        <h2><span class="icon">🔮</span> چشمانداز ما</h2>
+        <p>ایجاد بزرگ‌ترین شبکه نوبت‌دهی پزشکی هوشمند در منطقه با پوشش بیش از ۱۰۰۰ شهر و ارائه خدمات به بیش از ۵ میلیون کاربر تا سال ۱۴۰۵. ما به دنبال تحول در سیستم سلامت دیجیتال کشور و ارائه تجربه‌ای بی‌نظیر در حوزه سلامت الکترونیک هستیم.</p>
+      </div>
+    </section>
+
+    <section class="values-section">
+      <h2>ارزش‌های ما</h2>
+      <div class="values-grid">
+        <div class="value-item">
+          <div class="value-icon">🤝</div>
+          <h3>اعتماد و امنیت</h3>
+          <p>حفظ محرمانگی اطلاعات کاربران و امنیت داده‌های پزشکی اولویت اصلی ماست.</p>
+        </div>
+        
+        <div class="value-item">
+          <div class="value-icon">💙</div>
+          <h3>رضایت کاربران</h3>
+          <p>رضایت بیماران و پزشکان معیار اصلی سنجش موفقیت خدمات ماست.</p>
+        </div>
+        
+        <div class="value-item">
+          <div class="value-icon">⚡</div>
+          <h3>سرعت و دقت</h3>
+          <p>ارائه خدمات سریع با بیشترین دقت ممکن در نوبت‌دهی و اطلاع‌رسانی.</p>
+        </div>
+        
+        <div class="value-item">
+          <div class="value-icon">🌍</div>
+          <h3>دسترسی عادلانه</h3>
+          <p>تلاش برای برقراری عدالت در دسترسی به خدمات پزشکی در سراسر کشور.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="team-section">
+      <h2>تیم ما</h2>
+      <div class="team-cards">
+        <div class="team-member">
+          <div class="member-img">👨‍💼</div>
+          <div class="member-info">
+            <h3>محمد گهرگزی</h3>
+            <span class="role">بنیان‌گذار و مدیرعامل</span>
+            <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است</p>
+          </div>
+        </div>
+        
+        <div class="team-member">
+          <div class="member-img">👩‍💻</div>
+          <div class="member-info">
+            <h3>علی محمدی</h3>
+            <span class="role">مدیر فنی</span>
+            <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است</p>
+          </div>
+        </div>
+        
+        <div class="team-member">
+          <div class="member-img">👨‍⚕️</div>
+          <div class="member-info">
+            <h3>دکتر رضا کریمی</h3>
+            <span class="role">مشاور پزشکی</span>
+            <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <h2>همراه ما شوید</h2>
+      <p>اگر پزشک هستید و مایلید به شبکه پزشکان ما بپیوندید، یا اگر ایده‌ای برای بهبود خدمات ما دارید، خوشحال می‌شویم با شما همکاری کنیم.</p>
+      <a href="/contact" class="cta-button">تماس با ما</a>
+    </section>
+  </div>
+
+  <script defer src="/js/header.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const valueItems = document.querySelectorAll('.value-item');
+      valueItems.forEach((item, index) => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+          item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+          item.style.opacity = '1';
+          item.style.transform = 'translateY(0)';
+        }, 100 + (index * 100));
+      });
+      
+      const teamMembers = document.querySelectorAll('.team-member');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      teamMembers.forEach(member => {
+        member.style.opacity = '0';
+        member.style.transform = 'translateY(30px)';
+        member.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(member);
+      });
+    });
+  </script>
+</body>
+</html>

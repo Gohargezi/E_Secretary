@@ -1,0 +1,42 @@
+
+<link rel="stylesheet" href="/css/ai-chat.css">
+
+<div id="ai-widget">
+  <button id="ai-toggle">
+    🤖
+  </button>
+
+  <div id="ai-chat">
+    <div class="ai-header">
+      <span>دستیار هوشمند نوبت‌دهی</span>
+      <button id="ai-close">×</button>
+    </div>
+
+    <div class="ai-messages">
+      <div class="ai-message bot">
+        سلام 👋  
+        من دستیار هوشمند نوبت‌دهی هستم.  
+        به‌زودی می‌تونم کمکت کنم نوبت بگیری.
+      </div>
+    </div>
+
+    <div class="ai-input">
+      <input type="text" placeholder="سوال خود را بنویسید..." disabled />
+      <button disabled>ارسال</button>
+    </div>
+  </div>
+</div>
+<script>
+  const toggleBtn = document.getElementById('ai-toggle');
+  const chatBox = document.getElementById('ai-chat');
+  const closeBtn = document.getElementById('ai-close');
+
+  toggleBtn.addEventListener('click', () => {
+    chatBox.style.display = 'flex';
+  });
+
+  closeBtn.addEventListener('click', () => {
+    chatBox.style.display = 'none';
+  });
+</script>
+

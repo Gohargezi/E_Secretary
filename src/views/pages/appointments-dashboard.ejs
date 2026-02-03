@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>داشبورد نوبت‌ها</title>
+
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/appointments-dashboard.css">
+
+</head>
+<body>
+  <%- include('../partials/header', { user }) %>
+  <%- include('../partials/flash-messages', { flashMessages }) %>
+  <%- include('../pages/ai-chat') %>
+
+  <section class="hero">
+    <h1>داشبورد نوبت‌ها</h1>
+    <p>لیست نوبت‌های رزرو شده شما</p>
+  </section>
+
+  <section class="cards">
+    <% if (appointments.length === 0) { %>
+      <p style="text-align:center; font-size:18px;">هیچ نوبتی ثبت نشده است</p>
+    <% } %>
+
+    <% appointments.forEach(a => { %>
+      <div class="card">
+        <h3>نوبت با دکتر <%= a.doctor_name || a.doctor_id %></h3>
+        <p>تاریخ: <%= a.appointment_date %></p>
+        <p>ساعت: <%= a.appointment_time.slice(0,5) %></p>
+        <p>مدت زمان: <%= a.duration_minutes %> دقیقه</p>
+        <p>
+          وضعیت: 
+          <span class="status <%= a.status === 'active' ? 'active' : 'cancelled' %>">
+            <%= a.status === 'active' ? 'فعال' : 'لغو شده' %>
+          </span>
+        </p>
+        <p>کد رهگیری: <%= a.appointment_id %></p>
+      </div>
+    <% }) %>
+  </section>
+
+  <script defer src="/js/header.js"></script>
+</body>
+</html>

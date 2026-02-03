@@ -1,0 +1,238 @@
+
+    .about-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    
+    .about-hero {
+      text-align: center;
+      margin-bottom: 60px;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #f8f9ff 0%, #eef1ff 100%);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 87, 255, 0.08);
+    }
+    
+    .about-hero h1 {
+      font-size: 2.8rem;
+      color: #1a3a8f;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+    
+    .about-hero p {
+      font-size: 1.2rem;
+      color: #555;
+      max-width: 800px;
+      margin: 0 auto 30px;
+      line-height: 1.8;
+    }
+    
+    .mission-vision {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+    
+    .mission-card, .vision-card {
+      background-color: white;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .mission-card:hover, .vision-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 87, 255, 0.1);
+    }
+    
+    .mission-card h2, .vision-card h2 {
+      color: #1a3a8f;
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .mission-card p, .vision-card p {
+      color: #555;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+    
+    .icon {
+      font-size: 1.5rem;
+    }
+    
+    .values-section {
+      margin-bottom: 60px;
+    }
+    
+    .values-section h2 {
+      text-align: center;
+      color: #1a3a8f;
+      margin-bottom: 40px;
+      font-size: 2.2rem;
+    }
+    
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+    
+    .value-item {
+      background-color: white;
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+      border-top: 4px solid #4d7cfe;
+    }
+    
+    .value-item h3 {
+      color: #1a3a8f;
+      margin: 15px 0 10px;
+      font-size: 1.3rem;
+    }
+    
+    .value-item p {
+      color: #666;
+      line-height: 1.7;
+    }
+    
+    .value-icon {
+      font-size: 2.5rem;
+      color: #4d7cfe;
+      margin-bottom: 10px;
+    }
+    
+    .team-section {
+      margin-bottom: 60px;
+    }
+    
+    .team-section h2 {
+      text-align: center;
+      color: #1a3a8f;
+      margin-bottom: 40px;
+      font-size: 2.2rem;
+    }
+    
+    .team-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    
+    .team-member {
+      background-color: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+      transition: transform 0.3s ease;
+    }
+    
+    .team-member:hover {
+      transform: translateY(-8px);
+    }
+    
+    .member-img {
+      height: 200px;
+      background-color: #eef1ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: #4d7cfe;
+    }
+    
+    .member-info {
+      padding: 25px;
+    }
+    
+    .member-info h3 {
+      color: #1a3a8f;
+      margin-bottom: 8px;
+      font-size: 1.4rem;
+    }
+    
+    .member-info .role {
+      color: #4d7cfe;
+      font-weight: 600;
+      margin-bottom: 15px;
+      display: block;
+    }
+    
+    .member-info p {
+      color: #666;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+    
+    .cta-section {
+      text-align: center;
+      padding: 60px 30px;
+      background: linear-gradient(135deg, #1a3a8f 0%, #4d7cfe 100%);
+      border-radius: 20px;
+      color: white;
+      margin-top: 40px;
+    }
+    
+    .cta-section h2 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+    
+    .cta-section p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      background-color: white;
+      color: #1a3a8f;
+      padding: 15px 35px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .cta-button:hover {
+      background-color: #f0f4ff;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    @media (max-width: 768px) {
+      .about-hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .about-hero p {
+        font-size: 1.1rem;
+      }
+      
+      .mission-card, .vision-card {
+        padding: 30px 20px;
+      }
+      
+      .cta-section {
+        padding: 40px 20px;
+      }
+      
+      .cta-section h2 {
+        font-size: 1.8rem;
+      }
+    }

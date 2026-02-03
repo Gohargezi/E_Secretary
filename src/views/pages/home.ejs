@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صفحه اصلی - نوبت‌دهی الکترونیک</title>
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+  <%- include('../partials/header', { user }) %>
+  <%- include('../partials/flash-messages' , {flashMessages}) %>
+  <%- include('../pages/ai-chat') %>
+
+  <section class="hero">
+    <img src="/media/main.png" alt="سامانه نوبت‌دهی" class="hero-img">
+    <h1>به سامانه نوبت‌دهی الکترونیک خوش آمدید</h1>
+    <p>به راحتی نوبت پزشکان مورد نظر خود را رزرو کنید</p>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <h3>دکتر علی رضایی</h3>
+      <p>متخصص داخلی، تجربه ۱۰ ساله</p>
+      <a href="/appointments/book/1">رزرو نوبت</a>
+    </div>
+    <div class="card">
+      <h3>دکتر سارا محمدی</h3>
+      <p>متخصص اطفال، تجربه ۷ ساله</p>
+      <a href="/appointments/book/2">رزرو نوبت</a>
+    </div>
+    <div class="card">
+      <h3>دکتر حسین کریمی</h3>
+      <p>متخصص پوست و مو، تجربه ۱۲ ساله</p>
+      <a href="/appointments/book/3">رزرو نوبت</a>
+    </div>
+  </section>
+
+
+  <script defer src="/js/header.js"></script>
+</body>
+</html>

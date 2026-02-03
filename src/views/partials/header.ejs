@@ -1,0 +1,44 @@
+
+<header class="main-header">
+  <div class="container">
+
+    <div class="logo">
+      <a href="/">نوبت‌دهی الکترونیک</a>
+    </div>
+
+    <nav class="nav">
+      <ul>
+        <li><a href="/">صفحه اصلی</a></li>
+        <li><a href="/search">پزشکان</a></li>
+        <li><a href="/about">درباره ما</a></li>
+        <li><a href="/contact">تماس با ما</a></li>
+      </ul>
+    </nav>
+
+    <div class="auth">
+      <% if (user) { %>
+        <span class="welcome"><%= user.first_name %> <%= user.last_name %></span>
+        <a href="/account" class="btn logout">حساب کاربری</a>
+      <% } else { %>
+        <a href="/login" class="btn login">ورود</a>
+      <% } %>
+    </div>
+    <div class="menu-toggle" id="menuToggle">
+      ☰
+    </div>
+
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/">صفحه اصلی</a>
+    <a href="/doctors">پزشکان</a>
+    <a href="/appointments">نوبت‌ها</a>
+    <a href="/about">درباره ما</a>
+    <a href="/contact">تماس با ما</a>
+    <% if (!user) { %>
+      <a href="/login">ورود</a>
+    <% } else { %>
+      <a href="/account">حساب کاربری</a>
+    <% } %>
+  </div>
+</header>

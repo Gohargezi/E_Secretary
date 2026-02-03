@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تماس با ما - نوبت‌دهی الکترونیک</title>
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <style>
+    /* استایل‌های خاص صفحه تماس با ما */
+    .contact-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    
+    .contact-hero {
+      text-align: center;
+      margin-bottom: 50px;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #f8f9ff 0%, #eef1ff 100%);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 87, 255, 0.08);
+    }
+    
+    .contact-hero h1 {
+      font-size: 2.8rem;
+      color: #1a3a8f;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+    
+    .contact-hero p {
+      font-size: 1.2rem;
+      color: #555;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+    
+    .contact-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      margin-bottom: 60px;
+    }
+    
+    .contact-form-container {
+      background-color: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+    
+    .contact-form-container h2 {
+      color: #1a3a8f;
+      margin-bottom: 30px;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .form-group {
+      margin-bottom: 25px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #e0e5ff;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: all 0.3s ease;
+      background-color: #f8f9ff;
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #4d7cfe;
+      background-color: white;
+      box-shadow: 0 0 0 3px rgba(77, 124, 254, 0.1);
+    }
+    
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+    
+    .submit-btn {
+      background: linear-gradient(135deg, #1a3a8f 0%, #4d7cfe 100%);
+      color: white;
+      border: none;
+      padding: 16px 40px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      margin-top: 10px;
+    }
+    
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(77, 124, 254, 0.2);
+    }
+    
+    .submit-btn:active {
+      transform: translateY(-1px);
+    }
+    
+    .contact-info-container {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    
+    .contact-info-card {
+      background-color: white;
+      padding: 35px 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+    
+    .contact-info-card h3 {
+      color: #1a3a8f;
+      margin-bottom: 25px;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .contact-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    
+    .contact-icon {
+      background-color: #eef1ff;
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #4d7cfe;
+      flex-shrink: 0;
+    }
+    
+    .contact-text h4 {
+      color: #333;
+      margin-bottom: 5px;
+      font-size: 1.1rem;
+    }
+    
+    .contact-text p {
+      color: #666;
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+    
+    .contact-text a {
+      color: #4d7cfe;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    .contact-text a:hover {
+      color: #1a3a8f;
+      text-decoration: underline;
+    }
+    
+    .office-hours {
+      margin-top: 25px;
+    }
+    
+    .hours-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    
+    .hour-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed #f0f0f0;
+    }
+    
+    .hour-item:last-child {
+      border-bottom: none;
+    }
+    
+    .day {
+      color: #333;
+      font-weight: 500;
+    }
+    
+    .time {
+      color: #4d7cfe;
+      font-weight: 600;
+    }
+    
+    .map-container {
+      margin-top: 60px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+      height: 400px;
+      background-color: #eef1ff;
+      position: relative;
+    }
+    
+    .map-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #eef1ff 0%, #d9e0ff 100%);
+      color: #1a3a8f;
+      font-size: 1.2rem;
+    }
+    
+    .map-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+    }
+    
+    .faq-section {
+      margin-top: 80px;
+    }
+    
+    .faq-section h2 {
+      text-align: center;
+      color: #1a3a8f;
+      margin-bottom: 40px;
+      font-size: 2.2rem;
+    }
+    
+    .faq-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    .faq-item {
+      background-color: white;
+      margin-bottom: 15px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      border: 1px solid #eef1ff;
+    }
+    
+    .faq-question {
+      padding: 22px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      background-color: #f8f9ff;
+      transition: background-color 0.3s ease;
+    }
+    
+    .faq-question:hover {
+      background-color: #eef1ff;
+    }
+    
+    .faq-question h3 {
+      color: #1a3a8f;
+      font-size: 1.2rem;
+      margin: 0;
+    }
+    
+    .faq-toggle {
+      font-size: 1.5rem;
+      color: #4d7cfe;
+      transition: transform 0.3s ease;
+    }
+    
+    .faq-answer {
+      padding: 0 25px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, padding 0.5s ease;
+    }
+    
+    .faq-answer p {
+      color: #555;
+      line-height: 1.8;
+      padding-bottom: 25px;
+    }
+    
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+      padding-top: 20px;
+    }
+    
+    .faq-item.active .faq-toggle {
+      transform: rotate(45deg);
+    }
+    
+    .contact-cta {
+      text-align: center;
+      padding: 60px 30px;
+      background: linear-gradient(135deg, #1a3a8f 0%, #4d7cfe 100%);
+      border-radius: 20px;
+      color: white;
+      margin-top: 80px;
+    }
+    
+    .contact-cta h2 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+    
+    .contact-cta p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+    
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      background-color: white;
+      color: #1a3a8f;
+      padding: 15px 35px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .cta-button.secondary {
+      background-color: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    .cta-button.secondary:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    @media (max-width: 992px) {
+      .contact-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .contact-hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .contact-hero p {
+        font-size: 1.1rem;
+      }
+      
+      .contact-form-container,
+      .contact-info-card {
+        padding: 30px 20px;
+      }
+      
+      .contact-cta {
+        padding: 40px 20px;
+      }
+      
+      .contact-cta h2 {
+        font-size: 1.8rem;
+      }
+      
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .cta-button {
+        width: 100%;
+        max-width: 300px;
+        text-align: center;
+      }
+    }
+
+        .map-container {
+      margin-top: 60px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+      height: 500px;
+      position: relative;
+    }
+    
+    .map-wrapper {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    
+    .map-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    
+    .map-overlay {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      max-width: 350px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .map-info h4 {
+      color: #1a3a8f;
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .map-info p {
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+    
+    .map-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .map-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #1a3a8f 0%, #4d7cfe 100%);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-align: center;
+      justify-content: center;
+    }
+    
+    .map-btn.secondary {
+      background: white;
+      color: #1a3a8f;
+      border: 2px solid #4d7cfe;
+    }
+    
+    .map-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(77, 124, 254, 0.3);
+    }
+    
+    .map-btn.secondary:hover {
+      background: #f8f9ff;
+    }
+    
+    @media (max-width: 768px) {
+      .map-container {
+        height: 400px;
+      }
+      
+      .map-overlay {
+        position: relative;
+        top: 0;
+        left: 0;
+        max-width: 100%;
+        border-radius: 0 0 20px 20px;
+        margin-top: -5px;
+        padding: 20px;
+      }
+      
+      .map-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      
+      .map-btn {
+        flex: 1;
+        min-width: 140px;
+        padding: 10px 15px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .map-container {
+        height: 350px;
+      }
+      
+      .map-btn {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <%- include('../partials/header', { user }) %>
+  <%- include('../partials/flash-messages' , {flashMessages}) %>
+  <%- include('../pages/ai-chat') %>
+
+  <div class="contact-container">
+    <section class="contact-hero">
+      <h1>تماس با ما</h1>
+      <p>ما اینجا هستیم تا به سوالات شما پاسخ دهیم و هرگونه مشکلی را که دارید حل کنیم. تیم پشتیبانی ما در ۷ روز هفته آماده خدمت‌رسانی به شماست.</p>
+    </section>
+
+    <div class="contact-content">
+      <!-- فرم تماس -->
+      <div class="contact-form-container">
+        <h2><span>📩</span> پیام به ما</h2>
+        <form id="contactForm" action="/contact/submit" method="POST">
+          <div class="form-group">
+            <label for="name">نام و نام خانوادگی *</label>
+            <input type="text" id="name" name="name" required placeholder="نام خود را وارد کنید">
+          </div>
+          
+          <div class="form-group">
+            <label for="email">آدرس ایمیل *</label>
+            <input type="email" id="email" name="email" required placeholder="example@domain.com">
+          </div>
+          
+          <div class="form-group">
+            <label for="phone">شماره تماس</label>
+            <input type="tel" id="phone" name="phone" placeholder="09xxxxxxxxx">
+          </div>
+          
+          <div class="form-group">
+            <label for="subject">موضوع *</label>
+            <select id="subject" name="subject" required>
+              <option value="" disabled selected>موضوع پیام خود را انتخاب کنید</option>
+              <option value="support">پشتیبانی فنی</option>
+              <option value="doctor-registration">ثبت‌نام پزشک</option>
+              <option value="suggestion">پیشنهادات</option>
+              <option value="complaint">انتقادات</option>
+              <option value="general">سوالات عمومی</option>
+              <option value="other">سایر</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="message">پیام شما *</label>
+            <textarea id="message" name="message" required placeholder="پیام خود را با جزئیات بنویسید..."></textarea>
+          </div>
+          
+          <button type="submit" class="submit-btn">ارسال پیام</button>
+        </form>
+      </div>
+      
+      <!-- اطلاعات تماس -->
+      <div class="contact-info-container">
+        <div class="contact-info-card">
+          <h3><span>📞</span> اطلاعات تماس</h3>
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon">📍</div>
+              <div class="contact-text">
+                <h4>آدرس دفتر مرکزی</h4>
+                <p>کرمان، خیابان ولیعصر، بالاتر از میدان ولیعصر، پلاک ۱۰۰۰، طبقه ۵</p>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <div class="contact-icon">📱</div>
+              <div class="contact-text">
+                <h4>شماره تلفن</h4>
+                <p><a href="tel:+982188888888">۸۸۸۸۸۸۸۸ - ۰۲۱</a></p>
+                <p><a href="tel:+989120000000">۰۹۱۲۰۰۰۰۰۰۰</a> (پشتیبانی ۲۴ ساعته)</p>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <div class="contact-icon">✉️</div>
+              <div class="contact-text">
+                <h4>آدرس ایمیل</h4>
+                <p><a href="mailto:support@nobatdehi.com">support@nobatdehi.com</a></p>
+                <p><a href="mailto:info@nobatdehi.com">info@nobatdehi.com</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="contact-info-card">
+          <h3><span>⏰</span> ساعات کاری</h3>
+          <div class="hours-list">
+            <div class="hour-item">
+              <span class="day">شنبه تا چهارشنبه</span>
+              <span class="time">۸:۰۰ - ۱۷:۰۰</span>
+            </div>
+            <div class="hour-item">
+              <span class="day">پنجشنبه</span>
+              <span class="time">۸:۰۰ - ۱۴:۰۰</span>
+            </div>
+            <div class="hour-item">
+              <span class="day">جمعه و تعطیلات</span>
+              <span class="time">پشتیبانی تلفنی</span>
+            </div>
+          </div>
+          
+          <div class="office-hours">
+            <h4>پشتیبانی آنلاین</h4>
+            <p>پشتیبانی چت آنلاین در ساعات کاری پاسخگوی شماست. همچنین در ساعات غیرکاری می‌توانید از طریق چت هوش مصنوعی سوالات خود را مطرح کنید.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- نقشه -->
+    <!-- <div class="map-container">
+      <div class="map-placeholder">
+        <div class="map-icon">🗺️</div>
+        <p>نقشه موقعیت دفتر مرکزی</p>
+        <p style="font-size: 1rem; margin-top: 10px; color: #4d7cfe;">(در نسخه واقعی، می‌توانید از Google Maps Embed API استفاده کنید)</p>
+      </div>
+    </div> -->
+    <div class="map-container">
+      <div class="map-wrapper">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3238.661887473663!2d51.41418631526907!3d35.74691898018594!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8e070f4d7c75a5%3A0x5c1b3b3c3c3c3c3c!2sValiasr%20Square%2C%20Tehran%2C%20Tehran%20Province%2C%20Iran!5e0!3m2!1sen!2s!4v1625555555555!5m2!1sen!2s" 
+          width="100%" 
+          height="100%" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+        <div class="map-overlay">
+          <div class="map-info">
+            <h4><span>📍</span> دفتر مرکزی</h4>
+            <p>کرمان، خیابان ولیعصر، بالاتر از میدان ولیعصر، پلاک ۱۰۰۰، طبقه ۵</p>
+            <div class="map-actions">
+              <a href="https://maps.google.com/?q=35.746919,51.416374" target="_blank" class="map-btn">
+                <span>🗺️</span> باز کردن در Google Maps
+              </a>
+              <a href="https://www.waze.com/ul?ll=35.746919,51.416374&navigate=yes" target="_blank" class="map-btn secondary">
+                <span>🚗</span> مسیریابی با نرم افزار نشان
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- سوالات متداول -->
+    <section class="faq-section">
+      <h2>سوالات متداول</h2>
+      <div class="faq-container">
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>چطور می‌توانم به عنوان پزشک در سامانه ثبت‌نام کنم؟</h3>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>برای ثبت‌نام به عنوان پزشک، می‌توانید از طریق فرم تماس با ما در همین صفحه، موضوع را "ثبت‌نام پزشک" انتخاب کرده و اطلاعات خود را ارسال کنید. همکاران ما در اسرع وقت با شما تماس خواهند گرفت و مراحل ثبت‌نام را راهنمایی می‌کنند.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>آیا سامانه نوبت‌دهی الکترونیک رایگان است؟</h3>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>بله، استفاده از سامانه برای بیماران کاملاً رایگان است. بیماران می‌توانند بدون پرداخت هیچ هزینه‌ای نوبت پزشکان مورد نظر خود را رزرو کنند. هزینه خدمات تنها برای پزشکان عضو سامانه به صورت اشتراک ماهانه یا سالانه محاسبه می‌شود.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>چگونه می‌توانم نوبت خود را لغو یا تغییر دهم؟</h3>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>برای لغو یا تغییر نوبت، به پنل کاربری خود مراجعه کرده و در بخش "نوبت‌های من" عمل مورد نظر را انجام دهید. توجه داشته باشید که طبق قوانین سامانه، لغو نوبت باید حداقل ۲۴ ساعت قبل از زمان نوبت انجام شود.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>در صورت بروز مشکل فنی چگونه می‌توانم گزارش دهم؟</h3>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>برای گزارش مشکلات فنی می‌توانید از طریق فرم تماس با ما، موضوع "پشتیبانی فنی" را انتخاب کنید یا مستقیماً با شماره پشتیبانی ۰۲۱-۸۸۸۸۸۸۸۸ تماس بگیرید. همچنین می‌توانید از چت آنلاین در ساعات کاری استفاده کنید.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- فراخوان به اقدام -->
+    <section class="contact-cta">
+      <h2>هنوز سوالی دارید؟</h2>
+      <p>اگر پاسخ سوال خود را در بخش سوالات متداول پیدا نکردید، با خیال راحت با ما تماس بگیرید. تیم پشتیبانی ما همیشه آماده کمک به شماست.</p>
+      <div class="cta-buttons">
+        <a href="tel:+982188888888" class="cta-button">تماس تلفنی</a>
+        <a href="mailto:support@nobatdehi.com" class="cta-button secondary">ارسال ایمیل</a>
+      </div>
+    </section>
+  </div>
+
+  <script defer src="/js/header.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // مدیریت باز و بسته شدن سوالات متداول
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        question.addEventListener('click', () => {
+          // بستن دیگر آیتم‌ها
+          faqItems.forEach(otherItem => {
+            if (otherItem !== item && otherItem.classList.contains('active')) {
+              otherItem.classList.remove('active');
+            }
+          });
+          
+          // باز یا بستن آیتم جاری
+          item.classList.toggle('active');
+        });
+      });
+      
+      // اعتبارسنجی فرم تماس
+      const contactForm = document.getElementById('contactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+          const name = document.getElementById('name').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const subject = document.getElementById('subject').value;
+          const message = document.getElementById('message').value.trim();
+          
+          let isValid = true;
+          let errorMessage = '';
+          
+          // اعتبارسنجی نام
+          if (name.length < 3) {
+            isValid = false;
+            errorMessage += 'نام باید حداقل ۳ کاراکتر باشد.\n';
+          }
+          
+          // اعتبارسنجی ایمیل
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(email)) {
+            isValid = false;
+            errorMessage += 'لطفا یک آدرس ایمیل معتبر وارد کنید.\n';
+          }
+          
+          // اعتبارسنجی موضوع
+          if (!subject) {
+            isValid = false;
+            errorMessage += 'لطفا موضوع پیام را انتخاب کنید.\n';
+          }
+          
+          // اعتبارسنجی پیام
+          if (message.length < 10) {
+            isValid = false;
+            errorMessage += 'پیام باید حداقل ۱۰ کاراکتر باشد.\n';
+          }
+          
+          if (!isValid) {
+            e.preventDefault();
+            alert('لطفا موارد زیر را بررسی کنید:\n\n' + errorMessage);
+          } else {
+            // در صورت موفقیت، نمایش پیام موفقیت
+            // در یک برنامه واقعی، اینجا درخواست AJAX ارسال می‌شود
+            console.log('فرم با موفقیت ارسال شد');
+          }
+        });
+      }
+      
+      // انیمیشن برای آیتم‌های تماس
+      const contactItems = document.querySelectorAll('.contact-item');
+      contactItems.forEach((item, index) => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateX(20px)';
+        
+        setTimeout(() => {
+          item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+          item.style.opacity = '1';
+          item.style.transform = 'translateX(0)';
+        }, 100 + (index * 100));
+      });
+      
+      // انیمیشن برای فرم
+      const formContainer = document.querySelector('.contact-form-container');
+      if (formContainer) {
+        formContainer.style.opacity = '0';
+        formContainer.style.transform = 'translateY(30px)';
+        
+        setTimeout(() => {
+          formContainer.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+          formContainer.style.opacity = '1';
+          formContainer.style.transform = 'translateY(0)';
+        }, 300);
+      }
+    });
+  </script>
+</body>
+</html>

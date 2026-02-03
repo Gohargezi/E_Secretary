@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رزرو موفق</title>
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/reserve-success.css">
+</head>
+<body>
+  <%- include('../partials/header', { user }) %>
+  <%- include('../partials/flash-messages', { flashMessages }) %>
+  <%- include('../pages/ai-chat') %>
+
+  <section class="hero">
+    <h1>رزرو نوبت با موفقیت انجام شد</h1>
+    <p>کد رهگیری نوبت شما در زیر نمایش داده شده است</p>
+  </section>
+
+  <div class="card">
+    <h2>کد رهگیری شما</h2>
+    <div class="tracking-code"><%= appointmentId %></div>
+    <a href="/">بازگشت به صفحه اصلی</a>
+  </div>
+
+  <script defer src="/js/header.js"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نوبت‌دهی دکتر <%= doctor.first_name %> <%= doctor.last_name %></title>
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/doctor-profile.css">
+  <link rel="stylesheet" href="https://unpkg.com/jalalidatepicker@latest/dist/jalalidatepicker.min.css">
+</head>
+<body>
+
+  <%- include('../partials/header', { user }) %>
+  <%- include('../partials/flash-messages', { flashMessages }) %>
+  <%- include('../pages/ai-chat') %>
+
+  <section class="hero">
+    <h1>دکتر <%= doctor.first_name %> <%= doctor.last_name %></h1>
+    <p>تخصص: <%= doctor.specialty_name || 'عمومی' %></p>
+    <p>تلفن مطب: <%= doctor.office_phone || 'ثبت نشده' %></p>
+  </section>
+
+  <div class="page-container">
+  <div class="main-grid">
+    <div class="card">
+      <h2>اطلاعات پزشک</h2>
+      <p><strong>آدرس مطب:</strong> <%= doctor.address || 'ثبت نشده' %></p>
+      <p><strong>مدت هر ویزیت:</strong> <%= doctor.visit_duration_minutes %> دقیقه</p>
+      <p><strong>فاصله بین نوبت‌ها:</strong> <%= doctor.visit_interval_minutes %> دقیقه</p>
+      <p><strong>ویزیت در تعطیلات:</strong> <%= doctor.works_on_holiday ? 'بله' : 'خیر' %></p>
+    </div>
+
+    <div class="card">
+      <h2>برنامه کاری هفتگی</h2>
+      <table>
+        <thead>
+          <tr><th>روز</th><th>ساعت شروع</th><th>ساعت پایان</th><th>وضعیت</th></tr>
+        </thead>
+        <tbody>
+          <% 
+            const days = ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه'];
+            const scheduleMap = {};
+            schedule.forEach(s => { scheduleMap[s.day_of_week] = s; });
+          %>
+          <% for(let i = 0; i < 7; i++) { 
+            const item = scheduleMap[i + 1];
+          %>
+            <tr>
+              <td><%= days[i] %></td>
+              <td><%= item ? item.start_time.slice(0,5) : '—' %></td>
+              <td><%= item ? item.end_time.slice(0,5) : '—' %></td>
+              <td><%= item && item.is_active ? 'فعال' : 'تعطیل' %></td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- کارت رزرو نوبت - تمام عرض در دسکتاپ هم -->
+    <div class="card reservation-card full-width">
+      <h2>رزرو نوبت</h2>
+
+      <div style="margin-bottom: 20px;">
+        <label><strong>انتخاب تاریخ نوبت (شمسی):</strong></label><br>
+        <input type="text" id="persianDatePicker" data-jdp placeholder="کلیک کنید تا تقویم شمسی باز شود"
+               style="padding: 12px; font-size: 16px; border-radius: 8px; border: 1px solid #ccc; width: 100%; max-width: 350px; margin-top: 8px; text-align: center;">
+        <input type="hidden" id="gregorianDate" name="appointmentDate">
+      </div>
+
+      <p><strong>نوبت‌های موجود:</strong></p>
+      <div id="slotsContainer" class="slots">
+        <div style="text-align: center; color: #666;">لطفاً ابتدا یک تاریخ انتخاب کنید.</div>
+      </div>
+
+      <div style="margin-top: 30px; text-align: center;">
+        <button class="btn" id="reserveBtn" disabled>تأیید و رزرو نوبت</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- اسکریپت JalaliDatePicker -->
+<script src="https://unpkg.com/jalalidatepicker@latest/dist/jalalidatepicker.min.js"></script>
+<script>
+  const doctorSchedule = <%- JSON.stringify(schedule) %>;
+  const allAppointments = <%- JSON.stringify(appointments) %>;
+  const durationMinutes = <%= doctor.visit_duration_minutes %>;
+  const intervalMinutes = <%= doctor.visit_interval_minutes %>;
+  const slotInterval = durationMinutes + intervalMinutes;
+  let selectedSlot = null;
+  let selectedGregorianDate = null;
+
+  function jalaliToGregorian(jy, jm, jd) {
+    let gy = (jy <= 979) ? 621 : 1600;
+    jy -= (jy <= 979) ? 0 : 979;
+    let days = (365 * jy) + Math.floor(jy / 33) * 8 + Math.floor(((jy % 33) + 3) / 4) + 78 + jd + ((jm < 7) ? (jm - 1) * 31 : ((jm - 7) * 30) + 186);
+    gy += 400 * Math.floor(days / 146097);
+    days %= 146097;
+    if (days > 36524) { gy += 100 * Math.floor(--days / 36524); days %= 36524; if (days >= 365) days++; }
+    gy += 4 * Math.floor(days / 1461);
+    days %= 1461;
+    gy += Math.floor((days - 1) / 365);
+    if (days > 365) days = (days - 1) % 365;
+    let gd = days + 1;
+    let sal_a = [0, 31, ((gy % 4 === 0 && gy % 100 !== 0) || (gy % 400 === 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    let gm = 0;
+    for (gm = 0; gm < 13 && gd > sal_a[gm]; gm++) gd -= sal_a[gm];
+    return [gy, gm, gd];
+  }
+
+  function findScheduleForDate(dateStr) {
+    const date = new Date(dateStr);
+    const dayOfWeek = date.getDay(); 
+    const dayOfWeekDb = dayOfWeek + 1; 
+    return doctorSchedule.find(s => s.day_of_week === dayOfWeekDb && s.is_active);
+  }
+
+  function generateTimeSlots(start, end, interval) {
+    const slots = [];
+    let current = new Date(`2000-01-01T${start}:00`);
+    const endTime = new Date(`2000-01-01T${end}:00`);
+    while (current < endTime) {
+      slots.push(current.toTimeString().slice(0,5));
+      current = new Date(current.getTime() + interval * 60000);
+    }
+    return slots;
+  }
+
+  function getBookedTimesForDate(dateStr) {
+    return allAppointments
+      .filter(a => a.appointment_date === dateStr)
+      .map(a => a.appointment_time.slice(0,5));
+  }
+
+  function renderSlots(dateStr) {
+    const container = document.getElementById('slotsContainer');
+    container.innerHTML = '';
+    const schedule = findScheduleForDate(dateStr);
+
+    if (!schedule) {
+      container.innerHTML = '<div style="text-align:center;color:#d32f2f;">پزشک در این روز ویزیت ندارد.</div>';
+      document.getElementById('reserveBtn').disabled = true;
+      return;
+    }
+
+    const slots = generateTimeSlots(schedule.start_time.slice(0,5), schedule.end_time.slice(0,5), slotInterval);
+    const booked = getBookedTimesForDate(dateStr);
+
+    if (slots.length === 0) {
+      container.innerHTML = '<div style="text-align:center;color:#999;">هیچ نوبت زمانی تعریف نشده است.</div>';
+      return;
+    }
+
+    slots.forEach(time => {
+      const isBooked = booked.includes(time);
+      const el = document.createElement('div');
+      el.className = `slot ${isBooked ? 'booked' : 'available'}`;
+      el.textContent = time;
+      if (isBooked) el.innerHTML += '<br><small>رزرو شده</small>';
+      else {
+        el.onclick = () => {
+          document.querySelectorAll('.slot.available').forEach(s => s.classList.remove('selected'));
+          el.classList.add('selected');
+          selectedSlot = time;
+          document.getElementById('reserveBtn').disabled = false;
+        };
+      }
+      container.appendChild(el);
+    });
+  }
+
+  jalaliDatepicker.startWatch({
+    minDate: "today"
+  });
+
+  document.getElementById('persianDatePicker').addEventListener('input', function() {
+    const jalaliValue = this.value.trim(); 
+
+    if (jalaliValue) {
+      const parts = jalaliValue.split('/');
+      if (parts.length === 3) {
+        const [jy, jm, jd] = parts.map(Number);
+        const [gy, gm, gd] = jalaliToGregorian(jy, jm, jd);
+        const gregorianStr = `${gy}-${String(gm).padStart(2,'0')}-${String(gd).padStart(2,'0')}`;
+
+        selectedGregorianDate = gregorianStr;
+        document.getElementById('gregorianDate').value = gregorianStr;
+        selectedSlot = null;
+        document.getElementById('reserveBtn').disabled = true;
+        renderSlots(gregorianStr);
+      }
+    } else {
+      selectedGregorianDate = null;
+      document.getElementById('slotsContainer').innerHTML = '<div style="text-align: center; color: #666;">لطفاً ابتدا یک تاریخ انتخاب کنید.</div>';
+      document.getElementById('reserveBtn').disabled = true;
+    }
+  });
+
+  function getTodayGregorian() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+  }
+
+  const todayGregorianStr = getTodayGregorian();
+  selectedGregorianDate = todayGregorianStr;
+  document.getElementById('gregorianDate').value = todayGregorianStr;
+  renderSlots(todayGregorianStr);
+
+  selectedGregorianDate = todayGregorianStr;
+  document.getElementById('gregorianDate').value = todayGregorianStr;
+  renderSlots(todayGregorianStr);
+
+  document.getElementById('reserveBtn').addEventListener('click', async () => {
+  if (!selectedGregorianDate || !selectedSlot) return;
+
+  try {
+    const response = await fetch('/api/reserve', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({
+        doctor_id: <%= doctor.doctor_id %>,
+        appointment_date: selectedGregorianDate,
+        appointment_time: selectedSlot,
+        duration_minutes: durationMinutes
+      })
+    });
+    if (!response.ok) {
+      const errorText = await response.text();
+      alert(`خطا در ثبت نوبت: ${errorText}`);
+      return;
+    }
+    const data = await response.json();
+    const appointmentId = data.appointment_id;
+
+    if (!appointmentId) {
+      alert('خطا: شناسه نوبت برگردانده نشده است.');
+      return;
+    }
+
+    window.location.href = `/reserve/success?appointment_id=${appointmentId}`;
+
+  } catch (err) {
+    console.error(err);
+    alert('خطا در اتصال به سرور، لطفاً دوباره تلاش کنید.');
+  }
+});
+
+</script>
+<script defer src="/js/header.js"></script>
+</body>
+</html>
